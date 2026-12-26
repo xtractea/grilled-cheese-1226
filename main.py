@@ -9,12 +9,23 @@ SANDWICH = {
 }
 
 
+MAX_CHARS = 200
+EXPECTED_ORDER = ["bread", "cheese", "fat", "cook", "trick"]
+
+
 def serve():
+    # Dict order is the cooking order; fail loudly if it ever drifts.
+    assert list(SANDWICH) == EXPECTED_ORDER, list(SANDWICH)
+    assert all(value.strip() and "." not in value
+               for value in SANDWICH.values())
     line = ", ".join(SANDWICH.values()) + "."
-    assert len(line) <= 200, len(line)
-    for keyword in ("sourdough", "cheddar", "3 minutes", "rest"):
+    assert len(line) <= MAX_CHARS, len(line)
+    assert "\n" not in line and line.count(".") == 1
+    for keyword in ("sourdough", "cheddar", "mozzarella",
+                    "3 minutes", "rest 1 minute"):
         assert keyword in line, keyword
     return line
 
 
-print(serve())
+if __name__ == "__main__":
+    print(serve())
